@@ -23,7 +23,8 @@ func _on_start_button_pressed() -> void:
 	get_tree().paused=false
 	close()
 	Engine.time_scale=1.0
-	
+	var bus := AudioServer.get_bus_index("Master")
+	AudioServer.set_bus_volume_db(bus, 0.0)
 	get_tree().reload_current_scene()
 
 
