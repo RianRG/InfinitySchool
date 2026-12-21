@@ -133,7 +133,7 @@ var SPINSPEED: float = 260.0
 @export var dash_cooldown := 0.7
 
 @export_category("Attack Settings")
-@export var base_attack_cooldown := 0.2
+@export var base_attack_cooldown := 0.3
 @export var combo_attack_cooldown := 0.6
 @export var attack_dash_speed := 10.0
 @export var attack_duration := 0.5
@@ -949,7 +949,7 @@ func _on_attack_area_body_entered(body: Node2D) -> void:
 			if !body.isDead: camera.screenShake(5, 0.5)  # Shake mais forte
 			attackCounter = 0  # Reseta combo
 		if attackCounter == 2:
-			current_cooldown = base_attack_cooldown + 0.2  # Cooldown medio
+			current_cooldown = base_attack_cooldown + 0.1  # Cooldown medio
 			apply_knockback(body.global_position, 350)  # Knockback normal
 			if !body.isDead: camera.screenShake(3, 0.3)
 		else:
