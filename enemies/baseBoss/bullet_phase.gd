@@ -16,7 +16,7 @@ func enter():
 	_active=true
 	_animationTree.set("parameters/conditions/timerIsOut", false)
 	owner.cannotTakeKnockback=true
-	bulletPhaseTimer.start(10)
+	bulletPhaseTimer.start(4)
 	owner.stateMachine.travel("bulletPhaseStart")
 	await get_tree().create_timer(1).timeout
 	

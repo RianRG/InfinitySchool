@@ -21,6 +21,9 @@ const COMBOS = [
 # Pausa para mirar antes de cada golpe
 @export var windupTime := 0.2
 
+#limite de combos antes de cansar
+@onready var combosenergy = 3
+
 var comboId := 0 # serve para cancelar um combo interrompido
 
 func enter():
@@ -64,7 +67,14 @@ func runCombo(id: int):
 		# Acabou o golpe: volta para o walk na hora
 		owner.cannotTakeKnockback = false
 		owner.knockback_velocity = Vector2.ZERO
-		owner.stateMachine.start("walk")
+		var energyloss = randi()%2
+		combosenergy -= energyloss
+		if combosenergy <= 0:
+			owner.stateMachine.start("idle")
+			await get_tree().create_timer(2).timeout
+			combosenergy = 3
+		else:
+			owner.stateMachine.start("walk")
 
 	finishCombo()
 

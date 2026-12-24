@@ -20,7 +20,7 @@ func transition():
 	
 	elif distance>170 && !owner.bulletPhaseDecided && !phaseRolled && get_parent().getname() != "bulletPhase" :
 		phaseRolled=true
-		var chosenPhase = randi()%6
+		var chosenPhase = randi()%4
 		if chosenPhase==1:	
 			owner.bulletPhaseDecided=true
 			get_parent().change_state("bulletPhase")

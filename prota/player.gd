@@ -137,8 +137,8 @@ var SPINSPEED: float = 260.0
 @export var JUMP_VELOCITY = -400.0
 
 @export_category("Dash Settings")
-@export var dash_speed := 600.0
-@export var dash_time := 0.18
+@export var dash_speed := 650.0
+@export var dash_time := 0.2
 @export var dash_cooldown := 0.7
 
 @export_category("Attack Settings")
