@@ -29,6 +29,15 @@ class_name Player
 @onready var healthSprite = $PlayerHUD/CanvasLayer/HealthSprite
 @onready var energySprite = $PlayerHUD/CanvasLayer/EnergySprite
 
+@onready var healthColor: Color = healthSprite.modulate
+@onready var energyColor: Color = energySprite.modulate
+
+var healthTween: Tween
+var energyTween: Tween
+var healthHudId := 0
+var energyHudId := 0
+
+
 var stairMaps: Array = [];
 var tile: Array = [];
 var currentTileName;
@@ -100,18 +109,18 @@ var health:
 	get:
 		return _health
 	set(value):
-		var clamped = clamp(value, 0, totalHealth)
-		await updateHealthHUD(clamped)
-		_health = clamped
+		var old = _health
+		_health = clamp(value, 0, totalHealth)
+		updateHealthHUD(old, _health)
 
 var _energy = 0
 var energy:
 	get:
 		return _energy
 	set(value):
-		var clamped = clamp(value, 0, totalEnergy)
-		await updateEnergyHUD(clamped)
-		_energy = clamped
+		var old = _energy
+		_energy = clamp(value, 0, totalEnergy)
+		updateEnergyHUD(old, _energy)
 # Energy costs
 var kokusenEnergyCost = 5
 var spinEnergyCost = 4
@@ -794,46 +803,45 @@ func apply_knockback(from_position: Vector2, knockback_strength):
 	
 
 
-func updateHealthHUD(newHealth: int):
-	if newHealth < 0:
+func updateHealthHUD(oldHealth: int, newHealth: int):
+	if oldHealth == newHealth:
 		return
-	
-	if newHealth != health:
-		var originalSpriteColor = healthSprite.modulate
-		healthSprite.modulate = Color(2, 2, 2, 1)
-		var tween = create_tween()
-		tween.tween_property(healthSprite, "modulate", originalSpriteColor, 0.1)
-	
-	var oldHealth = health
+	healthHudId += 1
+	var id := healthHudId
+
+	if healthTween:
+		healthTween.kill()
+	healthSprite.modulate = Color(2, 2, 2, 1)
+	healthTween = create_tween()
+	healthTween.tween_property(healthSprite, "modulate", healthColor, 0.1)
+
 	if newHealth > oldHealth:
-		for i in range(oldHealth, newHealth+1):
+		for i in range(oldHealth + 1, newHealth + 1):
 			healthSprite.frame = totalHealth - i
 			await get_tree().create_timer(0.1).timeout
+			if id != healthHudId: # chegou um valor mais novo
+				return
 	else:
 		healthSprite.frame = totalHealth - newHealth
 
-func updateEnergyHUD(newEnergy: int):
-	if newEnergy < 0:
+func updateEnergyHUD(oldEnergy: int, newEnergy: int):
+	if oldEnergy == newEnergy:
 		return
-	
-	if newEnergy != energy:
-		var originalSpriteColor = energySprite.modulate
-		energySprite.modulate = Color(2, 2, 2, 1)
-		var tween = create_tween()
-		tween.tween_property(energySprite, "modulate", originalSpriteColor, 0.1)
-	
-	var oldEnergy = energy
-	if newEnergy < oldEnergy:
-		for i in range(oldEnergy, newEnergy, -1):
-			energySprite.frame = totalEnergy - i
-			await get_tree().create_timer(0.1).timeout
-	else:
-		for i in range(oldEnergy, newEnergy):
-			energySprite.frame = totalEnergy - i
-			await get_tree().create_timer(0.05).timeout
-	
-	energySprite.frame = totalEnergy - newEnergy
+	energyHudId += 1
+	var id := energyHudId
 
+	if energyTween:
+		energyTween.kill()
+	energySprite.modulate = Color(2, 2, 2, 1)
+	energyTween = create_tween()
+	energyTween.tween_property(energySprite, "modulate", energyColor, 0.1)
+
+	var step := 1 if newEnergy > oldEnergy else -1
+	for i in range(oldEnergy + step, newEnergy + step, step):
+		energySprite.frame = totalEnergy - i
+		await get_tree().create_timer(0.05).timeout
+		if id != energyHudId:
+			return
 
 func takeDamage(fromPosition: Vector2, knockback_strength: float, damage: int):
 	if !canTakeDamage && !ignoreInvincible: return
