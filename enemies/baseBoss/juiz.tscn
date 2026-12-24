@@ -575,11 +575,14 @@ tracks/4/path = NodePath("FiniteStateMachine/meleeAttack")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.2),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.2, 0.9),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
 "method": &"dashAttack"
+}, {
+"args": [],
+"method": &"nextAttack"
 }]
 }
 tracks/5/type = "value"
@@ -1268,66 +1271,49 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(0, 10)]
 }
-tracks/4/type = "method"
+tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("FiniteStateMachine/meleeAttack")
+tracks/4/path = NodePath("PointLight2D:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.4),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [],
-"method": &"spinAttack"
-}, {
-"args": [],
-"method": &"endSpinAttack"
-}]
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(26.25, -23.75), Vector2(15, -22.5), Vector2(21.25, -23.75), Vector2(27.5, -25)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("PointLight2D:position")
+tracks/5/path = NodePath("PointLight2D4:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.3, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [Vector2(26.25, -23.75), Vector2(15, -22.5), Vector2(21.25, -23.75), Vector2(27.5, -25)]
+"values": [Vector2(-23.75, -42.5), Vector2(-16.25, -41.25), Vector2(-11.25, -42.5), Vector2(-23.75, -42.5)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("PointLight2D4:position")
+tracks/6/path = NodePath("PointLight2D:scale")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.3, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [Vector2(-23.75, -42.5), Vector2(-16.25, -41.25), Vector2(-11.25, -42.5), Vector2(-23.75, -42.5)]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("PointLight2D:scale")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [Vector2(1.2999995, 1.2999995), Vector2(0, 0), Vector2(1.3, 1.3)]
 }
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("PointLight2D4:scale")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PointLight2D4:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
@@ -1692,10 +1678,6 @@ blend_point_3/node = SubResource("AnimationNodeAnimation_wp1ov")
 blend_point_3/pos = Vector2(1, 0)
 blend_point_3/name = &"3"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3ve6r"]
-switch_mode = 2
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vfw3l"]
 switch_mode = 2
 advance_mode = 2
@@ -1723,8 +1705,8 @@ states/spinAttack/node = SubResource("AnimationNodeAnimation_82dab")
 states/spinAttack/position = Vector2(416, 214.00305)
 states/walk/node = SubResource("AnimationNodeBlendSpace2D_xokln")
 states/walk/position = Vector2(416, 71)
-transitions = ["attack", "spinAttack", SubResource("AnimationNodeStateMachineTransition_3ve6r"), "bulletPhaseStart", "bulletPhaseLoop", SubResource("AnimationNodeStateMachineTransition_vfw3l"), "bulletPhaseLoop", "bulletPhaseEnd", SubResource("AnimationNodeStateMachineTransition_ygmpx")]
-graph_offset = Vector2(-458.59457, -47.2768)
+transitions = ["bulletPhaseStart", "bulletPhaseLoop", SubResource("AnimationNodeStateMachineTransition_vfw3l"), "bulletPhaseLoop", "bulletPhaseEnd", SubResource("AnimationNodeStateMachineTransition_ygmpx")]
+graph_offset = Vector2(-195.88527, -47.2768)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ve6r"]
 size = Vector2(95.00007, 55.00004)
@@ -1828,6 +1810,9 @@ script = ExtResource("5_lx6jt")
 
 [node name="meleeAttack" parent="FiniteStateMachine" parent_id_path=PackedInt32Array(776770129) index="2" unique_id=2063373111]
 script = ExtResource("5_xokln")
+attackDuration = 0.6
+spinDuration = 0.5
+windupTime = 0.2
 
 [node name="bulletPhase" type="Node2D" parent="FiniteStateMachine" parent_id_path=PackedInt32Array(776770129) index="6" unique_id=1891180197]
 script = ExtResource("5_wp1ov")

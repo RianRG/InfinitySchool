@@ -8,7 +8,7 @@ func enter():
 	phaseRolled=false
 	owner.canMove=true
 	owner.cannotTakeKnockback=false
-	
+	owner.stateMachine.start("walk")
 
 
 func transition():

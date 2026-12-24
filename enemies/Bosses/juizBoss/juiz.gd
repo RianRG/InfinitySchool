@@ -30,6 +30,7 @@ var knockback_velocity: Vector2 = Vector2.ZERO
 var knockback_decay := 700.0
 var cannotTakeKnockback = false
 var canMove:=false
+var isAttacking:=false
 
 
 # Controle de atualização de direção
@@ -74,7 +75,7 @@ func _process(delta):
 	
 	
 	# Atualiza direção apenas em intervalos
-	if !cannotTakeKnockback:
+	if !cannotTakeKnockback and !isAttacking:
 		direction_update_timer += delta
 		if direction_update_timer >= direction_update_interval:
 			direction_update_timer = 0.0
@@ -89,7 +90,6 @@ func _process(delta):
 		direction = direction.move_toward(target_direction, direction_smoothness * delta)
 	
 	animationTree["parameters/walk/blend_position"] = direction
-	animationTree["parameters/attack/blend_position"] = direction
 
 
 func _physics_process(delta):
@@ -122,7 +122,7 @@ func _physics_process(delta):
 	if cannotTakeKnockback:
 		# Durante dash/ataque, mantém a velocidade do ataque
 		move_velocity = knockback_velocity
-	elif knockback_velocity.length() > 2.0:
+	elif isAttacking or knockback_velocity.length() > 2.0:
 		move_velocity = Vector2.ZERO
 	else:
 		# Movimento normal + direção suavizada
